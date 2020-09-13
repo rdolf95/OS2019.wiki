@@ -22,7 +22,7 @@ batch mode와 interactive mode 는 거의 유사 하다. 쉘을 시작할 때 �
 그 후 입력을 parsing 하는것이나 fork, exec, wait 하는 방식은 interactive mode와 동일하다. 파일 내용의 한 줄의 커맨드들을 모두 동작시키면, 다음 줄의 input 을 받아와 실행시키는 방식으로 반복한다.
 
 
-###Ideas, confusing things
+### Ideas, confusing things
 1. 입력되는 input 의 길이가 정해지지 않아 input을 받는 문자열의 길이를 정해 놓을 수 없었다. 그러므로 reallocation 을 사용하여 받는 문자열의 길이가 부족 할 때마다 늘리는 방식으로 구현 하였다.
 2. wait() 함수를 사용 할 때 여러개의 자식 프로세스를 모두 기다리는 방법을 생각하는데 어려움이 있었다. [구글 검색](https://www.joinc.co.kr/w/man/2/wait)을 통해 wait 함수에 대해 다시 알아보던 중 기다리는 자식프로세스가 더이상 존재하지 않을 경우 에러가 생긴다는 점에서 아이디어를 얻었다.
 3. Interactive mode에서 quit 커맨드를 입력 받았을 때 종료시키는 방법은 자식 프로세서가 종료될 때 wait 함수가 제공하는 status 를 이용해 처리 하였다.
